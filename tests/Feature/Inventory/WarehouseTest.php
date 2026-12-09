@@ -24,7 +24,7 @@ class WarehouseTest extends TestCase
         parent::setUp();
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
         $this->actingAs($this->admin);
         $this->withSession($this->recentlyConfirmedSession());

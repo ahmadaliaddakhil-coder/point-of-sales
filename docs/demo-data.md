@@ -38,7 +38,7 @@ jadi proses ini tidak membutuhkan koneksi internet.
 
 | Email | Password | Role | Akses Outlet |
 |-------|----------|------|--------------|
-| `arya@gmail.com` | `password` | super-admin | Semua outlet (TJH, CBN, BGT) |
+| `admin@example.test` | `password` | super-admin | Semua outlet (TJH, CBN, BGT) |
 | `manager@gmail.com` | `password` | manager | TJH + CBN |
 | `cashier@gmail.com` | `password` | cashier | TJH (Tajurhalang) |
 | `barista@gmail.com` | `password` | cashier | CBN (Cibinong) |

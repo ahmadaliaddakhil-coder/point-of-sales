@@ -33,7 +33,7 @@
         "linkBugs": "Laporkan bug",
         "linkPrs": "Pull request",
         "linkReleases": "Rilis terbaru",
-        "copyright": "Lisensi dan atribusi",
+        "copyright": "Lisensi",
         "meta": "AGPL-3.0 Â· Self-hosted Â· Laravel + React"
     },
     "hero": {
@@ -885,7 +885,7 @@
             ],
             "devTitle": "Setup Lingkungan Dev",
             "setupCommands": "git clone #\ncd point-of-sales\ncp .env.example .env\ncomposer install && npm install\nphp artisan key:generate\nphp artisan migrate --seed\nphp artisan storage:link\n\n# Jalankan di 2 terminal\nnpm run dev\nphp artisan serve",
-            "setupNote": "Data contoh (produk, transaksi, user) sudah termasuk via <c>migrate --seed</c>. Akun default: <c>arya@gmail.com</c> (admin) dan <c>cashier@gmail.com</c> (kasir), password: <c>password</c>.",
+            "setupNote": "Data contoh (produk, transaksi, user) sudah termasuk via <c>migrate --seed</c>. Akun default: <c>admin@example.test</c> (admin) dan <c>cashier@gmail.com</c> (kasir), password: <c>password</c>.",
             "testTitle": "Testing",
             "testDesc": "Test otomatis berjalan di SQLite in-memory â€” tidak butuh MySQL untuk mengetes.",
             "pintDesc": "Format kode PHP otomatis sesuai standar Laravel.",

@@ -47,7 +47,7 @@ class PolicyMatrixTest extends TestCase
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $this->superAdmin = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $this->superAdmin = User::where('email', 'admin@example.test')->firstOrFail();
         $this->superAdmin->markEmailAsVerified();
     }
 

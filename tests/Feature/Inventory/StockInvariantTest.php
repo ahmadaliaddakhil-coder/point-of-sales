@@ -177,7 +177,7 @@ class StockInvariantTest extends TestCase
 
     public function test_sales_return_preserves_global_pivot_invariant(): void
     {
-        $admin = User::where('email', 'arya@gmail.com')->first();
+        $admin = User::where('email', 'admin@example.test')->first();
         $admin->markEmailAsVerified();
         app(CashierShiftService::class)->openShift($admin, $admin, 0, null, $this->pusat->id);
 

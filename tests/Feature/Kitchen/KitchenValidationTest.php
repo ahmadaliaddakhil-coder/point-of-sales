@@ -27,7 +27,7 @@ class KitchenValidationTest extends TestCase
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $this->admin = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $this->admin = User::where('email', 'admin@example.test')->firstOrFail();
         $this->admin->markEmailAsVerified();
 
         $outlet = Outlet::create(['code' => 'OUT-VALID', 'name' => 'Outlet Validasi', 'is_active' => true, 'is_sales_enabled' => true]);

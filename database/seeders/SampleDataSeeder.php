@@ -620,7 +620,7 @@ class SampleDataSeeder extends Seeder
      */
     private function seedReceivables($customers): void
     {
-        $admin = User::where('email', 'arya@gmail.com')->first();
+        $admin = User::where('email', 'admin@example.test')->first();
 
         foreach ([
             ['INV-CBN-0005', 'RCV-INV-CBN-0005', 'unpaid', 0, now()->addDays(14)->toDateString(), 'Katering rapat koordinasi kecamatan, 30 porsi.'],
@@ -663,7 +663,7 @@ class SampleDataSeeder extends Seeder
      */
     private function seedPayables($suppliers): void
     {
-        $admin = User::where('email', 'arya@gmail.com')->first();
+        $admin = User::where('email', 'admin@example.test')->first();
         $supplier = $suppliers->get('CV Susu Segar Puncak');
 
         if (! $supplier) {

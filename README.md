@@ -9,7 +9,7 @@
 
 ## Tujuan praktikum
 
-Praktikum ini menggunakan **Point of Sales v1.0.0** untuk mempelajari bagaimana aplikasi kasir mengubah keranjang belanja menjadi transaksi penjualan. Alur yang didemonstrasikan mencakup login, pemilihan outlet, pembayaran tunai, perubahan stok, dan pemeriksaan nota melalui riwayat transaksi. Aplikasi ini diadaptasi dari [Dikasir](https://github.com/aryadwiputra/point-of-sales).
+Praktikum ini menggunakan **Point of Sales v1.0.0** untuk mempelajari bagaimana aplikasi kasir mengubah keranjang belanja menjadi transaksi penjualan. Alur yang didemonstrasikan mencakup login, pemilihan outlet, pembayaran tunai, perubahan stok, dan pemeriksaan nota melalui riwayat transaksi.
 
 ## Sistem dan lingkungan lokal
 

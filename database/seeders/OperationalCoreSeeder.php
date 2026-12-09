@@ -35,7 +35,7 @@ class OperationalCoreSeeder extends Seeder
         $cashier = User::where('email', 'cashier@gmail.com')->first();
         $barista = User::where('email', 'barista@gmail.com')->first();
         $barista2 = User::where('email', 'barista2@gmail.com')->first();
-        $supervisor = User::where('email', 'arya@gmail.com')->first() ?? $cashier;
+        $supervisor = User::where('email', 'admin@example.test')->first() ?? $cashier;
 
         $warehouses = Warehouse::whereIn('code', ['WH-TJH', 'WH-CBN', 'WH-BGT'])->get()->keyBy('code');
 

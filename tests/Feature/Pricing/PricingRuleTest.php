@@ -89,7 +89,7 @@ class PricingRuleTest extends TestCase
     {
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $admin = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $admin = User::where('email', 'admin@example.test')->firstOrFail();
         $outletA = Outlet::create(['code' => 'OUT-A', 'name' => 'Outlet A', 'is_active' => true, 'is_sales_enabled' => true]);
         $outletB = Outlet::create(['code' => 'OUT-B', 'name' => 'Outlet B', 'is_active' => true, 'is_sales_enabled' => true]);
         $admin->outlets()->sync([$outletA->id => ['is_default' => true]]);
@@ -135,7 +135,7 @@ class PricingRuleTest extends TestCase
     {
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $admin = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $admin = User::where('email', 'admin@example.test')->firstOrFail();
         $rule = PricingRule::create([
             'name' => 'Grosir Lama',
             'kind' => PricingRule::KIND_QTY_BREAK,

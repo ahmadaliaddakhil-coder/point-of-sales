@@ -67,7 +67,7 @@ Akun demo yang dibuat:
 
 | Email | Password | Role | Outlet |
 |-------|----------|------|--------|
-| `arya@gmail.com` | `password` | super-admin | Semua |
+| `admin@example.test` | `password` | super-admin | Semua |
 | `manager@gmail.com` | `password` | manager | TJH + CBN |
 | `cashier@gmail.com` | `password` | cashier | TJH |
 | `barista@gmail.com` | `password` | cashier | CBN |

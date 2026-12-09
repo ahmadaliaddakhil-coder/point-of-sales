@@ -52,7 +52,7 @@ class AbilityMatrixTest extends TestCase
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $this->user = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $this->user = User::where('email', 'admin@example.test')->firstOrFail();
         $this->user->markEmailAsVerified();
 
         $this->category = Category::create([

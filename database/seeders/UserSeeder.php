@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $admin = User::updateOrCreate(
-            ['email' => 'arya@gmail.com'],
+            ['email' => 'admin@example.test'],
             [
                 'name' => 'Ahmad Ali (81)',
                 'password' => Hash::make('password'),

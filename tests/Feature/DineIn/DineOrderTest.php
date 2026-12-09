@@ -30,7 +30,7 @@ class DineOrderTest extends TestCase
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
         $this->cashier = User::where('email', 'cashier@gmail.com')->first();
         $this->cashier->markEmailAsVerified();

@@ -33,7 +33,7 @@
         "linkBugs": "Report a bug",
         "linkPrs": "Pull requests",
         "linkReleases": "Latest releases",
-        "copyright": "License and attribution",
+        "copyright": "License",
         "meta": "AGPL-3.0 Â· Self-hosted Â· Laravel + React"
     },
     "hero": {
@@ -885,7 +885,7 @@
             ],
             "devTitle": "Dev Environment Setup",
             "setupCommands": "git clone #\ncd point-of-sales\ncp .env.example .env\ncomposer install && npm install\nphp artisan key:generate\nphp artisan migrate --seed\nphp artisan storage:link\n\n# Run in 2 terminals\nnpm run dev\nphp artisan serve",
-            "setupNote": "Sample data (products, transactions, users) is included via <c>migrate --seed</c>. Default accounts: <c>arya@gmail.com</c> (admin) and <c>cashier@gmail.com</c> (cashier), password: <c>password</c>.",
+            "setupNote": "Sample data (products, transactions, users) is included via <c>migrate --seed</c>. Default accounts: <c>admin@example.test</c> (admin) and <c>cashier@gmail.com</c> (cashier), password: <c>password</c>.",
             "testTitle": "Testing",
             "testDesc": "The automated tests run on in-memory SQLite â€” no MySQL needed to run them.",
             "pintDesc": "Automatic PHP formatting following Laravel standards.",

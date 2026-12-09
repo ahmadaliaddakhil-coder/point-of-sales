@@ -28,7 +28,7 @@ class SeedDemoCommandTest extends TestCase
         $this->assertSame(1, Warehouse::count());
         $this->assertSame('PUSAT', Warehouse::first()->code);
         $this->assertFalse((bool) Outlet::first()->is_sales_enabled);
-        $this->assertNull(User::where('email', 'arya@gmail.com')->first());
+        $this->assertNull(User::where('email', 'admin@example.test')->first());
         $this->assertSame(0, Product::count());
         $this->assertFalse(Setting::getBool('app_setup_completed'));
     }
@@ -40,7 +40,7 @@ class SeedDemoCommandTest extends TestCase
 
         $this->artisan('seed:demo', ['--force' => true])->assertSuccessful();
 
-        $admin = User::where('email', 'arya@gmail.com')->first();
+        $admin = User::where('email', 'admin@example.test')->first();
 
         $this->assertNotNull($admin);
         $this->assertNotNull($admin->email_verified_at);
@@ -178,7 +178,7 @@ class SeedDemoCommandTest extends TestCase
             ->expectsConfirmation('Continue?', 'no')
             ->assertFailed();
 
-        $this->assertNull(User::where('email', 'arya@gmail.com')->first());
+        $this->assertNull(User::where('email', 'admin@example.test')->first());
         $this->assertSame(0, Product::count());
     }
 }

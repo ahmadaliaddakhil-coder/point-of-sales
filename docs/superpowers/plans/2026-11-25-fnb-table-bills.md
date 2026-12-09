@@ -816,7 +816,7 @@ class DineSessionServiceTest extends TestCase
         parent::setUp();
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
 
         Warehouse::create([
@@ -1353,7 +1353,7 @@ class DineBillServiceTest extends TestCase
         parent::setUp();
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
         $this->warehouse = Warehouse::create([
             'code' => 'PUSAT',
@@ -4012,7 +4012,7 @@ class DineDiscountApprovalTest extends TestCase
         parent::setUp();
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
         $this->cashier = User::where('email', 'cashier@gmail.com')->first();
         $this->cashier->markEmailAsVerified();
@@ -4320,7 +4320,7 @@ class DineSessionRoutesTest extends TestCase
         parent::setUp();
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
         Warehouse::create([
             'code' => 'PUSAT',

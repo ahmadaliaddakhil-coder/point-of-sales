@@ -1,10 +1,10 @@
 {
     "name": "ahmad-ali-81",
     "private": true,
-    "homepage": "https://",
+    "homepage": "https://github.com/ahmadaliaddakhil-coder/point-of-sales",
     "author": {
-        "name": "Ahmad Ali (81)",
-        "url": "https://"
+        "name": "Ahmad Ali",
+        "url": "https://github.com/ahmadaliaddakhil-coder"
     },
     "type": "module",
     "scripts": {

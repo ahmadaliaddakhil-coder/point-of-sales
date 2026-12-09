@@ -25,7 +25,7 @@ class QueuedCampaignTest extends TestCase
     {
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $user = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $user = User::where('email', 'admin@example.test')->firstOrFail();
         $user->markEmailAsVerified();
 
         Setting::setForOutlet('wa_enabled', '1', null);

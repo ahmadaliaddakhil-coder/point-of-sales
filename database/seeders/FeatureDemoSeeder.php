@@ -51,7 +51,7 @@ class FeatureDemoSeeder extends Seeder
 
         $this->resetFeatureData();
 
-        $admin = User::where('email', 'arya@gmail.com')->first() ?? User::first();
+        $admin = User::where('email', 'admin@example.test')->first() ?? User::first();
         $cashier = User::where('email', 'cashier@gmail.com')->first() ?? $admin;
 
         if (! $admin || ! $cashier) {

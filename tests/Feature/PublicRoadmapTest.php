@@ -17,7 +17,7 @@ class PublicRoadmapTest extends TestCase
             'api.github.com/*' => Http::response([
                 [
                     'sha' => 'abc1234deadbeef',
-                    'html_url' => 'https://github.com/aryadwiputra/point-of-sales/commit/abc1234deadbeef',
+                    'html_url' => 'https://github.com/example/point-of-sales/commit/abc1234deadbeef',
                     'commit' => ['committer' => ['date' => '2026-11-29T13:49:12Z']],
                 ],
             ]),
@@ -30,7 +30,7 @@ class PublicRoadmapTest extends TestCase
                 ->where('latestCommit.sha', 'abc1234deadbeef')
                 ->where('latestCommit.short', 'abc1234')
                 ->where('latestCommit.date', '2026-11-29T13:49:12Z')
-                ->where('latestCommit.url', 'https://github.com/aryadwiputra/point-of-sales/commit/abc1234deadbeef')
+                ->where('latestCommit.url', 'https://github.com/example/point-of-sales/commit/abc1234deadbeef')
             );
 
         $this->get('/roadmap')->assertOk();

@@ -27,7 +27,7 @@ class DineSessionRoutesTest extends TestCase
         parent::setUp();
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
-        $this->admin = User::where('email', 'arya@gmail.com')->first();
+        $this->admin = User::where('email', 'admin@example.test')->first();
         $this->admin->markEmailAsVerified();
         Warehouse::create([
             'code' => 'PUSAT',

@@ -221,7 +221,7 @@
       "demoDescription": "Coba Point of Sales dengan dataset demo Cafeatrya. Password semua akun: password. Klik akun untuk mengisi form otomatis.",
       "demoAccounts": [
         {
-          "email": "arya@gmail.com",
+          "email": "admin@example.test",
           "label": "Super Admin Â· semua outlet"
         },
         {

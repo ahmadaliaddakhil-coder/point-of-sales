@@ -1,7 +1,7 @@
 {
     "name": "ahmadali81/ahmad-ali-81",
     "type": "project",
-    "description": "Ahmad Ali (81) â€” open source point of sale (POS) for small businesses: multi-warehouse inventory, purchasing, receivables, CRM, WhatsApp, offline mode, and REST API.",
+    "description": "Point of Sales - aplikasi kasir untuk praktikum framework.",
     "keywords": [
         "pos",
         "point-of-sale",
@@ -12,12 +12,12 @@
         "kasir",
         "umkm"
     ],
-    "homepage": "https://",
+    "homepage": "https://github.com/ahmadaliaddakhil-coder/point-of-sales",
     "license": "AGPL-3.0-only",
     "authors": [
         {
-            "name": "Ahmad Ali (81)",
-            "homepage": "https://"
+            "name": "Ahmad Ali",
+            "role": "Maintainer"
         }
     ],
     "require": {

@@ -52,7 +52,7 @@ Cetak langsung byte ESC/POS ke printer via WebUSB (tanpa dialog print browser):
 --------------------------------
 No: TRX-XXXXXXXXXX
 Tgl: 22/06/2026 14:30
-Kasir: Arya
+Kasir: Kasir Demo
 Pelanggan: Umum
 --------------------------------
 Produk A

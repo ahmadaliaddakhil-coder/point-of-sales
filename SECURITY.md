@@ -2,9 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Jika Anda menemukan kerentanan keamanan di Point of Sales, **jangan buat issue publik**. Kirim laporan langsung ke:
-
-**Email:** aryadptr.developer@gmail.com
+Jika Anda menemukan kerentanan keamanan di Point of Sales, **jangan buat issue publik**. Hubungi [pengelola repo](https://github.com/ahmadaliaddakhil-coder) untuk meminta saluran pelaporan privat sebelum membagikan detail kerentanan.
 
 Laporan akan ditanggapi dalam **maksimal 48 jam**. Kami akan merilis patch sesegera mungkin setelah konfirmasi.
 

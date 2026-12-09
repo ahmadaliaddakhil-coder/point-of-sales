@@ -44,7 +44,7 @@ class DineValidationTest extends TestCase
 
         $this->seed([PermissionSeeder::class, RoleSeeder::class, UserSeeder::class]);
 
-        $this->admin = User::where('email', 'arya@gmail.com')->firstOrFail();
+        $this->admin = User::where('email', 'admin@example.test')->firstOrFail();
         $this->admin->markEmailAsVerified();
 
         $warehouse = Warehouse::create([
