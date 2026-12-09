@@ -7,25 +7,33 @@
 | Video demo                 | [Buka folder video demo di Google Drive](https://drive.google.com/drive/folders/1ejsHn7mRqZeya6aIerNkZzuOkgx3PdqS?usp=sharing) |
 | Repo GitHub                | [ahmadaliaddakhil-coder/point-of-sales](https://github.com/ahmadaliaddakhil-coder/point-of-sales)                              |
 
-Tugas ini menjalankan aplikasi kasir **Point of Sales v1.0.0** secara lokal dan menelusuri bagaimana satu penjualan tunai diproses. Pembahasan berfokus pada hubungan antara tindakan kasir di layar, perubahan stok di database, dan nota yang diterima pelanggan.
+## Tujuan praktikum
 
-## Sistem dan database
+Praktikum ini menggunakan **Point of Sales v1.0.0** untuk mempelajari bagaimana aplikasi kasir mengubah keranjang belanja menjadi transaksi penjualan. Alur yang didemonstrasikan mencakup login, pemilihan outlet, pembayaran tunai, perubahan stok, dan pemeriksaan nota melalui riwayat transaksi. Aplikasi ini diadaptasi dari [Dikasir](https://github.com/aryadwiputra/point-of-sales).
 
-Kasir login, memilih outlet, lalu menggunakan shift aktif untuk memasukkan barang ke keranjang dan menerima pembayaran. Halaman kasir dibuat dengan React dan terhubung ke Laravel 13 melalui Inertia.js. Laravel memproses penjualan dan menyimpan datanya di database MySQL `point_of_sales`.
+## Sistem dan lingkungan lokal
 
-| Tabel                              | Peran dalam penjualan                                                                         |
-| ---------------------------------- | --------------------------------------------------------------------------------------------- |
-| `products` dan `product_warehouse` | Menyimpan data produk, stok total, dan stok per gudang.                                       |
-| `carts`                            | Menyimpan barang dan jumlah yang dipilih kasir sebelum pembayaran.                            |
-| `transactions`                     | Menyimpan ringkasan satu penjualan, termasuk nomor invoice, total, pembayaran, dan kembalian. |
-| `transaction_details`              | Menyimpan rincian barang yang terjual. Satu transaksi bisa memiliki beberapa baris barang.    |
+Antarmuka kasir dibuat dengan React 19. Saat kasir menambah barang atau menyelesaikan pembayaran, permintaan diteruskan ke Laravel 13 yang berjalan pada PHP 8.3. Inertia.js menghubungkan data dari Laravel dengan halaman React. Data penjualan disimpan di MySQL 8.4 dalam database `point_of_sales`.
 
-## Alur kode transaksi
+Pada instalasi lokal, migration Laravel membentuk struktur tabel dan seeder menyiapkan data dasar, termasuk peran pengguna dan gudang pusat. Akun admin dan outlet penjualan dibuat melalui halaman setup. Sebelum melayani pembelian, kasir memilih outlet dan membuka shift. Shift menentukan gudang yang stoknya digunakan untuk penjualan tersebut.
 
-1. Saat kasir menambahkan barang, [route transaksi](routes/web.php) meneruskan permintaan ke `addToCart()` di [TransactionController](app/Http/Controllers/Apps/TransactionController.php). Controller memeriksa jumlah yang diminta terhadap stok gudang pada shift aktif.
-2. Saat kasir menerima pembayaran, method `store()` memanggil [CheckoutService](app/Services/CheckoutService.php) untuk memproses isi keranjang, mencatat penjualan, dan memperbarui stok.
-3. Kasir dapat membuka kembali transaksi melalui riwayat. [Halaman nota](resources/js/Pages/Dashboard/Transactions/Print.jsx) menampilkan rincian pembayaran, sedangkan [DocumentController](app/Http/Controllers/Apps/Documents/DocumentController.php) menghasilkan PDF struk.
+## Alur transaksi di dalam kode
 
-## Hasil praktikum
+| Tahap | Proses dan lokasi kode |
+|---|---|
+| 1. Permintaan dari kasir | Saat kasir menambahkan produk, route `transactions.addToCart` menerima permintaan. Saat kasir menekan bayar, permintaan masuk ke `transactions.store`. Kedua route memerlukan shift aktif. [Definisi route](routes/web.php) |
+| 2. Keranjang sementara | Method `addToCart()` memeriksa produk, jumlah, dan ketersediaan stok di gudang shift. Model `Cart` menyimpan pilihan kasir sehingga isi keranjang masih bisa diubah sebelum dibayar. [TransactionController](app/Http/Controllers/Apps/TransactionController.php) · [Model Cart](app/Models/Cart.php) |
+| 3. Checkout | Method `store()` menyiapkan data pembayaran dan memanggil `CheckoutService::execute()`. Service menghitung nilai penjualan, menyimpan transaksi beserta rincian barang, lalu memperbarui stok. Langkah ini dibungkus dalam `DB::transaction()` agar kegagalan seperti stok tidak mencukupi membatalkan perubahan dalam checkout tersebut. [CheckoutService](app/Services/CheckoutService.php) |
+| 4. Riwayat dan nota | Setelah pembayaran berhasil, kasir bisa mencari penjualan di riwayat dan membuka nota berdasarkan nomor invoice. Halaman nota menampilkan barang, kuantitas, harga, total, dan kembalian. Method `receipt()` menghasilkan PDF untuk ukuran struk yang dipilih. [Halaman nota](resources/js/Pages/Dashboard/Transactions/Print.jsx) · [DocumentController](app/Http/Controllers/Apps/Documents/DocumentController.php) |
 
-Pada outlet **Toko Utama**, kasir menjual dua unit _Kasa Steril Uji_ seharga Rp5.000 per unit. Dari pembayaran tunai Rp20.000, sistem mencatat total Rp10.000 dan kembalian Rp10.000. Stok turun dari 10 menjadi 8 unit. Invoice `TRX-SG1TPKVR87` tercatat lunas di riwayat, dan struk PDF ukuran 58 mm serta 80 mm berhasil dibuka.
+## Bagaimana data penjualan disimpan
+
+- **Produk dan stok.** Tabel `products` menyimpan data produk, harga, dan stok total. Tabel `product_warehouse` mencatat stok produk di masing-masing gudang.
+- **Keranjang dan shift.** Tabel `carts` menyimpan pilihan barang sementara milik kasir. Tabel `cashier_shifts` menghubungkan pekerjaan kasir dengan gudang yang digunakan selama shift.
+- **Transaksi dan rincian.** Satu baris pada `transactions` mewakili satu penjualan, termasuk nomor invoice, total, uang tunai, dan kembalian. Baris-baris pada `transaction_details` menyimpan barang dan jumlah yang dibeli. Hubungan ini memungkinkan beberapa jenis barang tercantum dalam satu nota.
+
+## Hasil pengujian lokal
+
+Pada outlet **Toko Utama**, kasir menjual **2 unit Kasa Steril Uji** dengan harga **Rp5.000 per unit**. Total belanja adalah **Rp10.000**. Ketika kasir memasukkan pembayaran tunai Rp20.000, aplikasi menampilkan kembalian Rp10.000. Stok produk turun dari 10 menjadi 8 unit, dan invoice `TRX-SG1TPKVR87` muncul di riwayat dengan status **lunas**.
+
+Pengujian juga menemukan kendala pada struk 80 mm. Template PDF memerlukan variabel `$locale`, sehingga controller diperbaiki untuk meneruskan bahasa aktif aplikasi. Setelah perbaikan, PDF struk 58 mm dan 80 mm untuk invoice yang sama berhasil dibuka. Pengujian cetak dilakukan sampai tahap PDF.
